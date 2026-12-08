@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title description">
+  <title id="title">Playwright skills learned</title>
+  <desc id="description">A summary of browser basics, test organization, test annotations, browser contexts, and debugging skills practiced in this repository.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a30"/>
+      <stop offset="1" stop-color="#172b45"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#55d6be"/>
+      <stop offset="1" stop-color="#70a7ff"/>
+    </linearGradient>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; }
+      .heading { fill: #f4f8ff; font-size: 30px; font-weight: 700; }
+      .subheading { fill: #b7c8df; font-size: 15px; }
+      .card-title { fill: #f4f8ff; font-size: 18px; font-weight: 700; }
+      .body { fill: #c5d3e6; font-size: 14px; }
+      .bullet { fill: #60d9c2; font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1000" height="570" rx="24" fill="url(#background)"/>
+  <rect x="36" y="36" width="6" height="58" rx="3" fill="url(#accent)"/>
+  <text class="heading" x="62" y="64">Playwright Skills Learned</text>
+  <text class="subheading" x="62" y="89">Hands-on TypeScript examples from this learning project</text>
+
+  <g>
+    <rect x="36" y="125" width="294" height="172" rx="16" fill="#203653" stroke="#35516f"/>
+    <text class="card-title" x="60" y="161">01  Browser basics</text>
+    <text class="bullet" x="61" y="195">•</text><text class="body" x="84" y="195">Navigate pages and inspect titles</text>
+    <text class="bullet" x="61" y="224">•</text><text class="body" x="84" y="224">Find elements with role and data-test</text>
+    <text class="bullet" x="61" y="253">•</text><text class="body" x="84" y="253">Click, fill, and assert UI state</text>
+  </g>
+  <g>
+    <rect x="353" y="125" width="294" height="172" rx="16" fill="#203653" stroke="#35516f"/>
+    <text class="card-title" x="377" y="161">02  Test organization</text>
+    <text class="bullet" x="378" y="195">•</text><text class="body" x="401" y="195">Write tests with fixtures and expect</text>
+    <text class="bullet" x="378" y="224">•</text><text class="body" x="401" y="224">Group scenarios with test.describe</text>
+    <text class="bullet" x="378" y="253">•</text><text class="body" x="401" y="253">Discover *.spec.ts and *.test.ts files</text>
+  </g>
+  <g>
+    <rect x="670" y="125" width="294" height="172" rx="16" fill="#203653" stroke="#35516f"/>
+    <text class="card-title" x="694" y="161">03  Test annotations</text>
+    <text class="bullet" x="695" y="195">•</text><text class="body" x="718" y="195">Skip or mark work as fixme</text>
+    <text class="bullet" x="695" y="224">•</text><text class="body" x="718" y="224">Record expected failures with fail</text>
+    <text class="bullet" x="695" y="253">•</text><text class="body" x="718" y="253">Adjust test timeouts with slow</text>
+  </g>
+  <g>
+    <rect x="195" y="322" width="294" height="172" rx="16" fill="#203653" stroke="#35516f"/>
+    <text class="card-title" x="219" y="358">04  Browser contexts</text>
+    <text class="bullet" x="220" y="392">•</text><text class="body" x="243" y="392">Create isolated contexts and pages</text>
+    <text class="bullet" x="220" y="421">•</text><text class="body" x="243" y="421">Manage browser lifecycle</text>
+    <text class="bullet" x="220" y="450">•</text><text class="body" x="243" y="450">Close resources after use</text>
+  </g>
+  <g>
+    <rect x="512" y="322" width="294" height="172" rx="16" fill="#203653" stroke="#35516f"/>
+    <text class="card-title" x="536" y="358">05  Debug &amp; deliver</text>
+    <text class="bullet" x="537" y="392">•</text><text class="body" x="560" y="392">Run Chromium tests headed or headless</text>
+    <text class="bullet" x="537" y="421">•</text><text class="body" x="560" y="421">Inspect results with HTML reports</text>
+    <text class="bullet" x="537" y="450">•</text><text class="body" x="560" y="450">Run checks with GitHub Actions</text>
+  </g>
+  <rect x="36" y="526" width="928" height="2" rx="1" fill="#35516f"/>
+  <text class="subheading" x="36" y="550">Learn by building, running, and improving browser tests.</text>
+</svg>

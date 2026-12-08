@@ -1,26 +1,30 @@
 # LearningPlaywright4x
 
-Playwright TypeScript learning repository with examples covering browser automation and test framework features.
+Playwright with TypeScript learning repository. This project contains examples of browser automation, test structure, and test annotations.
 
-## Topics Covered
+## Skills Learned
 
-- Playwright installation and project setup
-- Test discovery and test runner commands
-- Browser projects: Chromium, Firefox, and WebKit
-- Desktop and mobile device configurations
-- Page navigation and URL verification
-- Locators and CSS or XPath selectors
-- User actions: click, fill, type, select, hover, and upload
-- Assertions with `expect`
-- Multiple browser contexts and pages
-- Test annotations and test organization
-- Headed and headless test execution
-- Trace viewer and Playwright HTML reports
-- Screenshots and visual debugging
-- Network interception and API testing
-- Handling dialogs and browser events
-- CI/CD execution with GitHub Actions
-- Test retries, parallel execution, and workers
+![Playwright skills learned](docs/playwright-skills.svg)
+
+The examples currently cover:
+
+- Writing tests with `test`, fixtures, and `expect`
+- Navigating pages and checking titles or visible elements
+- Locating elements by role and `data-test` attributes
+- Clicking controls and filling login forms
+- Creating browser contexts and pages, then closing them cleanly
+- Grouping related tests with `test.describe`
+- Using `test.skip`, `test.fixme`, `test.fail`, and `test.slow`
+- Running tests with the configured Chromium project
+- Debugging headed tests and viewing the HTML report
+- Running tests in GitHub Actions
+
+## Project Structure
+
+- `tests/01_Playwright_Basic/` — test runner basics, page interactions, and context examples
+- `tests/02_Test_Annotations/` — annotations, grouped tests, and a TTACart login assignment
+- `playwright.config.ts` — test discovery and browser project configuration
+- `.github/workflows/playwright.yml` — GitHub Actions workflow
 
 ## Getting Started
 
@@ -29,28 +33,34 @@ npm install
 npx playwright install
 ```
 
+## Test File Naming
+
+Playwright discovers test files named `*.spec.ts` or `*.test.ts` by default. Keep standalone scripts that should not be run by the test runner under other names, such as `03_normal_pw.ts`.
+
 ## Running Tests
 
-Run the complete test suite:
+Run all discovered tests:
 
 ```bash
 npx playwright test
 ```
 
-Run one test file:
+Run one test file in headed mode:
 
 ```bash
-npx playwright test tests/01_Playwright_Basic/04_tta-verify.spec.ts
+npx playwright test tests/02_Test_Annotations/03_TTA_ASSIGNMENT.spec.ts --headed
 ```
 
-Run a test in headed mode:
-
-```bash
-npx playwright test tests/01_Playwright_Basic/04_tta-verify.spec.ts --headed
-```
-
-Run tests in one browser project:
+Run tests in the Chromium project:
 
 ```bash
 npx playwright test --project=chromium
 ```
+
+Open the most recent HTML report:
+
+```bash
+npx playwright show-report
+```
+
+The TTACart assignment pauses for interactive debugging locally. The pause is skipped when `CI` is set so automated workflow runs can continue.
