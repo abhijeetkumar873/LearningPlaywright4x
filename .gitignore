@@ -1,7 +1,21 @@
-# Playwright
+
+# Dependencies
 node_modules/
+
+# Playwright and generated reports
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/allure-results/
+/custom-report/
+/reports/
+/tta-report/
+/.playwright-mcp/
+
+# Local credentials and session state
+.env
+.env.*
+!.env-sample
+/sessionStorage.json

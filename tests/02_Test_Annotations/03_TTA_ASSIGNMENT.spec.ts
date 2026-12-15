@@ -10,8 +10,6 @@ test('test', async ({ page }) => {
   await page.locator('[data-test="primary-header"]').getByText('TTACart').click();
   await expect(page.locator('[data-test="primary-header"]').getByText('TTACart')).toBeVisible();
   await page.on('console', (msg) => console.log(msg.text()));
-  if (!process.env.CI) {
-    await page.pause();
-  }
+  await page.pause();
   
 });

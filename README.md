@@ -1,67 +1,75 @@
 # LearningPlaywright4x
 
-Playwright with TypeScript learning repository containing browser automation examples, practice assignments, and test-runner concepts.
+Playwright with TypeScript learning project containing browser automation examples, practice assignments, and test-runner concepts.
 
-## Skills Learned
+## Topics and examples
 
-![Playwright skills learned](docs/playwright-skills.svg)
+- Playwright Test, fixtures, assertions, annotations, and test grouping
+- Browser, context, page, viewport, locale, and device configuration
+- CSS, text, XPath, and role-based locators
+- Codegen-generated test examples
+- Session storage setup for the VWO dashboard
+- A custom TTA HTML reporter with step-level screenshots
 
-The current examples cover:
+## Project structure
 
-- Writing tests with Playwright's `test`, fixtures, and `expect`
-- Navigating pages and checking titles, headings, and visible elements
-- Locating controls with CSS, XPath, role, and text locators
-- Filling and submitting login forms
-- Working with date-picker controls and appointment forms
-- Creating and closing browser, context, and page instances
-- Configuring viewport, locale, timezone, geolocation, and mobile contexts
-- Grouping tests with `test.describe` and using `skip`, `fixme`, `fail`, and `slow`
-- Using navigation options such as `waitUntil` and `referer`
-- Running tests with Chromium, viewing HTML reports, and using GitHub Actions
+- `tests/01_Playwright_Basic/` - Test runner and browser automation basics
+- `tests/02_Test_Annotations/` - Annotations and grouped test scenarios
+- `tests/03_Playwright_Codegen/` - Codegen examples
+- `tests/04_BCP_Browser_BrowserContext_Page/` - Browser, context, page, and device examples
+- `tests/05_Locator_Commands/` and `tests/06_PLAYWRIGHT_LOCATORS/` - Navigation and locator practice
+- `tests/07_Session_Storage/` - Session storage examples and session setup script
+- `tests/08_CustomReporter/` - Examples for the custom reporter
+- `tests/TASKS ASSIGNMENTS/` - Practice assignments, including the BrowserStack demo checkout
+- `utils/CustomReporter/` - Custom HTML reporter and related helpers
+- `utils/ai/` - Optional report analysis helpers
+- `docs/IMAGE/` - Documentation images
+- `playwright.config.ts` - Chromium project and reporter configuration
 
-## Project Structure
+## Requirements and setup
 
-- `tests/01_Playwright_Basic/` - Test runner basics and direct Playwright examples
-- `tests/02_Test_Annotations/` - Test annotations and grouped scenarios
-- `tests/04_BCP_Browser_BrowserContext_Page/` - Browser, context, page, and device configuration
-- `tests/05_Locator_Commands/` - Navigation and locator practice
-- `tests/TASKS ASSIGNMENTS/` - Student login and Katalon Cura practice assignments
-- `playwright.config.ts` - Test discovery and Chromium project configuration
-- `.github/workflows/playwright.yml` - GitHub Actions workflow
+Use a supported Node.js LTS release, then install dependencies and Chromium:
 
-## Getting Started
-
-```bash
-npm install
-npx playwright install
+```powershell
+npm ci
+npx playwright install chromium
 ```
 
-## Test File Naming
+The VWO session setup script requires `VWO_USER` and `VWO_PASS`. Copy `.env-sample` to `.env`, replace the placeholders locally, and generate session state with:
 
-Playwright discovers test files named `*.spec.ts` or `*.test.ts` by default. Standalone scripts that should not run under the test runner should use another suffix, such as `.ts`.
+```powershell
+Copy-Item .env-sample .env
+npm run session:save
+```
 
-## Running Tests
+Do not commit `.env` or `sessionStorage.json`; both are ignored by Git.
 
-Run all discovered tests:
+## Running tests
 
-```bash
+Run all discovered Playwright tests:
+
+```powershell
 npx playwright test
 ```
 
-Run the Katalon Cura assignment in headed mode:
+Run the stepwise BrowserStack demo spec:
 
-```bash
-npx playwright test "tests/TASKS ASSIGNMENTS/02_Katalon_Cura.spec.ts" --headed
+```powershell
+npx playwright test "tests/TASKS ASSIGNMENTS/11_DEC_bstackdemo.spec.ts"
 ```
 
-Run tests in the configured Chromium project:
+The configured TTA reporter writes a timestamped HTML report with step screenshots to `tta-report/`. Open the latest report with:
 
-```bash
-npx playwright test --project=chromium
+```powershell
+Start-Process .\tta-report\index.html
 ```
 
-Open the most recent HTML report:
+The Playwright HTML report can be opened with:
 
-```bash
+```powershell
 npx playwright show-report
 ```
+
+The custom and Playwright reports, test results, Allure results, and browser session artifacts are generated locally and excluded from Git.
+
+The interactive annotation assignment and authenticated Wingify dashboard test are excluded from CI because they require a manual pause or locally generated session state. They remain available for local practice.

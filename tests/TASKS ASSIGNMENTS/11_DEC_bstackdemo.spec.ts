@@ -43,23 +43,23 @@ test(' Login bstackdemo with Username and password @epic', async ({ page }) => {
   });
 
   await stepWithScreenshot('7. Enter the first name', async () => {
-    await page.getByRole('textbox', { name: 'First Name' }).fill('Abhijeet');
+    await page.getByRole('textbox', { name: 'First Name' }).fill('Test');
   });
 
   await stepWithScreenshot('8. Enter the last name', async () => {
-    await page.getByRole('textbox', { name: 'Last Name' }).fill('Kumar');
+    await page.getByRole('textbox', { name: 'Last Name' }).fill('User');
   });
 
   await stepWithScreenshot('9. Enter the address', async () => {
-    await page.getByRole('textbox', { name: 'Address' }).fill('Noida');
+    await page.getByRole('textbox', { name: 'Address' }).fill('123 Test Street');
   });
 
   await stepWithScreenshot('10. Enter the state or province', async () => {
-    await page.getByRole('textbox', { name: 'State/Province' }).fill('Delhi');
+    await page.getByRole('textbox', { name: 'State/Province' }).fill('CA');
   });
 
   await stepWithScreenshot('11. Enter the postal code', async () => {
-    await page.getByRole('textbox', { name: 'Postal Code' }).fill('201301');
+    await page.getByRole('textbox', { name: 'Postal Code' }).fill('12345');
   });
 
   await stepWithScreenshot('12. Click Submit', async () => {
